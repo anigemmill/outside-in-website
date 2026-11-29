@@ -2,22 +2,24 @@
 /**
  * A Findable legal draft, shown for review only. Always noindex and left out
  * of the sitemap (astro.config.mjs); linked from the Findable footer at Ani's
- * request (9 Nov 2026). To make a document live: remove the draft banner, set
- * noindex to false, add it to the sitemap, and publish only text with no open items.
+ * request (9 Nov 2026). To make a document live, pass `published` (no banner,
+ * indexed; the build fails if it still has open items) and add it to the sitemap.
+ * The Privacy Policy and service-provider list are live from 30 Nov 2026.
  */
 import FindableLayout from '../../layouts/FindableLayout.astro';
 import { renderLegal } from '../../lib/legal';
 
-interface Props { raw: string; description: string; related?: { href: string; label: string }[] }
-const { raw, description, related = [] } = Astro.props;
+interface Props { raw: string; description: string; related?: { href: string; label: string }[]; published?: boolean }
+const { raw, description, related = [], published = false } = Astro.props;
+if (published && (await renderLegal(raw)).open > 0) throw new Error('A published legal document must have no open items.');
 const doc = await renderLegal(raw);
 ---
-<FindableLayout title={doc.title.replace(/^Findable /, '')} description={description} noindex>
+<FindableLayout title={doc.title.replace(/^Findable /, '')} description={description} noindex={!published}>
   <article class="f-wrap lg">
-    <div class="lg-banner" role="note" aria-label="Draft notice">
+    {!published && <div class="lg-banner" role="note" aria-label="Draft notice">
       <strong>Draft for review. Not in force.</strong>
       <p>This document hasn’t been reviewed by a lawyer or accepted by anyone, and nothing on this page is binding. It’s shared so it can be read and checked. Highlighted items ({doc.open}) are still open.</p>
-    </div>
+    </div>}
     <span class="f-lbl c-forest">Findable · version {doc.version}</span>
     <h1 class="f-d lg-title">{doc.title}</h1>
     {related.length > 0 && (

@@ -50,7 +50,7 @@ The core idea comes from the name and the logo: see a business from the outside,
 | Old case studies, kept unpublished | `archive/work/` (see its README) |
 | Findable pages (own brand) | `src/pages/findable/`, `src/layouts/FindableLayout.astro`, `src/styles/findable.css`, `src/scripts/findable-form.ts` |
 | Findable app address (Sign in links) | `findableAppUrl` in `src/config/site.ts` |
-| Findable legal drafts (Privacy, Terms, Service providers): draft banner, noindex, linked from the Findable footer | `src/pages/findable/privacy/`, `src/pages/findable/terms/`, `src/pages/findable/subprocessors/`, rendered by `src/components/findable/LegalDraft.astro` and `src/lib/legal.ts` from copies in `src/content/findable-legal/` (source: `docs/legal/` in the Findable app repo) |
+| Findable legal pages, linked from the Findable footer. Privacy Policy and Service providers are **published (v1.0, in force from 30 Nov 2026)**; Terms are still drafts (draft banner, noindex). A page goes live with `published` on `LegalDraft`, which refuses open items | `src/pages/findable/privacy/`, `src/pages/findable/terms/`, `src/pages/findable/subprocessors/`, rendered by `src/components/findable/LegalDraft.astro` and `src/lib/legal.ts` from copies in `src/content/findable-legal/` (source: `docs/legal/` in the Findable app repo) |
 
 ## Design: Terracotta Rose (Oct 2026, approved by Ani)
 
@@ -142,7 +142,7 @@ Findable is Outside In's own tourism product. The app lives in a separate repo a
 - Contact: anigemmill@theoutsidein.nz, reply within two working days (confirmed).
 - Still open: which AI assistants the check names (the pricing page says "every AI assistant Findable currently checks" and names none), and whether the competitor and recommendation levels will differ in the product.
 
-Sign in links point at the Vercel address until `app.theoutsidein.nz` is live, then switch `findableAppUrl`.
+Sign in links go to `https://app.theoutsidein.nz` (`findableAppUrl`, overridable with `PUBLIC_FINDABLE_APP_URL`). The app is live there (sign-in page checked 23 Nov 2026).
 
 ## Reeldeal at /reeldeal
 

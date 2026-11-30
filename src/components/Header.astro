@@ -5,9 +5,12 @@
  *  - dark:  maroon band with a pink mark (Work and the case studies).
  *  - light: paper band with an orange mark (Services, About, Contact and the rest).
  * The links wrap on narrow screens instead of collapsing into a menu, as designed.
+ * "Products" opens a small menu of our own products (config/site.ts). It's a
+ * <details> element, so it works without JavaScript; the script only closes it
+ * on Escape, on a click elsewhere, and when focus leaves it.
  */
 import Logo from './Logo.astro';
-import { nav } from '../config/site';
+import { nav, products } from '../config/site';
 
 interface Props { look?: 'hero' | 'dark' | 'light' }
 const { look = 'light' } = Astro.props;
@@ -16,6 +19,7 @@ const isCurrent = (href: string) => href !== '/' && path.startsWith(href);
 const contact = nav.find((n) => n.href === '/contact/')!;
 const links = nav.filter((n) => n !== contact);
 const onContact = isCurrent(contact.href);
+const onProduct = products.some((p) => p.href && isCurrent(p.href));
 // In the hero the page's own <header> is the banner, so this is a plain wrapper.
 const Tag = look === 'hero' ? 'div' : 'header';
 ---
@@ -27,7 +31,26 @@ const Tag = look === 'hero' ? 'div' : 'header';
       </a>
     )}
     <div class="nav__links">
-      {links.map((l) => (
+      {links.map((l) => l.label === 'Products' ? (
+        <details class="nav__menu" data-nav-menu>
+          <summary class:list={['nav__link', { 'is-current': onProduct }]}>Products<span class="nav__caret" aria-hidden="true">▾</span></summary>
+          <ul role="list" class="nav__panel">
+            {products.map((p) => (
+              <li>
+                {p.href ? (
+                  <a class="nav__item" href={p.href} aria-current={isCurrent(p.href) ? 'page' : undefined}>
+                    <span class="nav__item-name">{p.label}</span><span class="nav__item-note">{p.note}</span>
+                  </a>
+                ) : (
+                  <span class="nav__item nav__item--soon" aria-disabled="true">
+                    <span class="nav__item-name">{p.label}</span><span class="nav__item-note">{p.note}</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : (
         <a class="nav__link" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
       <a class:list={['pill', look === 'dark' ? 'pill--pink' : 'pill--maroon', 'nav__cta']} href={contact.href} aria-current={onContact ? 'page' : undefined}>
@@ -53,13 +76,53 @@ const Tag = look === 'hero' ? 'div' : 'header';
   .nav--light .nav__link[aria-current='page'] { color: var(--maroon); }
   .nav__cta { letter-spacing: 0.02em; text-transform: none; }
 
+  /* Products menu */
+  .nav__menu { position: relative; }
+  .nav__menu summary { cursor: pointer; list-style: none; gap: 6px; }
+  .nav__menu summary::-webkit-details-marker { display: none; }
+  .nav__caret { font-size: 10px; transition: transform 0.15s; }
+  .nav__menu[open] .nav__caret { transform: rotate(180deg); }
+  .nav__link.is-current { text-decoration: underline; text-underline-offset: 6px; }
+  .nav--dark .nav__link.is-current { color: var(--cream); }
+  .nav--light .nav__link.is-current { color: var(--maroon); }
+  .nav__panel {
+    position: absolute; top: calc(100% + 6px); left: -16px; z-index: 50; min-width: 240px; margin: 0; padding: 8px;
+    background: var(--cream); color: var(--brown); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 18px 40px -20px rgba(59, 30, 25, 0.45); text-transform: none; letter-spacing: 0;
+  }
+  .nav__item { display: flex; flex-direction: column; gap: 2px; min-height: 44px; justify-content: center; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--brown); }
+  a.nav__item:hover, a.nav__item:focus-visible { background: var(--paper); color: var(--maroon); }
+  .nav__item[aria-current='page'] .nav__item-name { text-decoration: underline; text-underline-offset: 4px; }
+  .nav__item-name { font-size: 15px; font-weight: 600; }
+  .nav__item-note { font-size: 13px; font-weight: 400; color: var(--brown-soft); }
+  .nav__item--soon { cursor: default; }
+  .nav__item--soon .nav__item-name { color: var(--brown-soft); }
+
   /* Inside the homepage hero. The hero background cycles through four colours,
      so the links sit on a cream pill to stay readable on every one of them. */
   .nav--hero .nav__in { justify-content: flex-end; }
   .nav--hero .nav__links { background: var(--cream); color: var(--brown); border-radius: 999px; padding: 4px 4px 4px 24px; gap: 4px 24px; }
 
   @media (max-width: 520px) {
+    .nav__panel { left: auto; right: -60px; min-width: 220px; }
     .nav__links { gap: 0 18px; font-size: 12px; }
     .nav--hero .nav__links { border-radius: 24px; padding: 4px 4px 4px 18px; }
   }
 </style>
+
+<script>
+  // Close the Products menu on Escape (focus back to its button), on a click
+  // elsewhere, and when focus moves out of it.
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-nav-menu]')) {
+    const summary = menu.querySelector('summary')!;
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; summary.focus(); }
+    });
+    menu.addEventListener('focusout', (e) => {
+      if (!menu.contains(e.relatedTarget as Node | null)) menu.open = false;
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+  }
+</script>

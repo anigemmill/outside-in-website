@@ -5,13 +5,14 @@
  * replace that band (About). Without either, it's the slim footer row only.
  */
 import BookCall from './BookCall.astro';
-import { site, nav } from '../config/site';
+import { site, nav, products } from '../config/site';
 
 interface Props { cta?: boolean }
 const { cta = false } = Astro.props;
 const hasSlot = Astro.slots.has('cta');
 const year = new Date().getFullYear();
-const links = [...nav, ...(site.social.instagram ? [{ label: 'Instagram', href: site.social.instagram, external: true }] : []), ...(site.social.linkedin ? [{ label: 'LinkedIn', href: site.social.linkedin, external: true }] : [])] as { label: string; href: string; external?: boolean }[];
+// Products are listed one by one (the live ones), where the header has its menu.
+const links = [...nav.flatMap((n) => (n.label === 'Products' ? products.filter((p) => p.href).map((p) => ({ label: p.label, href: p.href! })) : [n])), ...(site.social.instagram ? [{ label: 'Instagram', href: site.social.instagram, external: true }] : []), ...(site.social.linkedin ? [{ label: 'LinkedIn', href: site.social.linkedin, external: true }] : [])] as { label: string; href: string; external?: boolean }[];
 ---
 <footer class:list={['foot', 'on-maroon', { 'foot--cta': cta || hasSlot }]}>
   <div class="wrap foot__in">

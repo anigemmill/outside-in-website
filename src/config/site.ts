@@ -66,9 +66,20 @@ export const site = {
   },
 };
 
+/**
+ * Our own products, in the "Products" menu (Ani, 30 Nov 2026). An entry with
+ * no href isn't live yet and shows as "Coming soon" (not a link).
+ * Command Centre: its page (/command-centre/) and app aren't built yet.
+ */
+export const products: { label: string; href?: string; note: string }[] = [
+  { label: 'Findable', href: '/findable/', note: 'AI visibility for tourism' },
+  { label: 'Reeldeal', href: '/reeldeal/', note: 'AI video studio' },
+  { label: 'Command Centre', note: 'Coming soon' },
+];
+
 export const nav = [
   { label: 'Work', href: '/work/' },
-  { label: 'Findable', href: '/findable/' },
+  { label: 'Products', href: '/findable/' },
   { label: 'Services', href: '/services/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },

@@ -8,7 +8,7 @@ import FindableLayout from '../../layouts/FindableLayout.astro';
 import Source from '../../components/FindableSource.astro';
 import { sources, offers, freeCheck, pilot } from '../../data/findable';
 
-const platforms = ['ChatGPT', 'Google AI Overviews', 'Gemini', 'Perplexity', 'Copilot', 'Claude'];
+const platforms = ['ChatGPT', 'Google AI Overviews', 'Gemini', 'Perplexity', 'Claude'];
 const steps = [
   { n: '01', t: 'Free check', d: `We put ${freeCheck.questions} traveller-style questions about your region and category to AI assistants.` },
   { n: '02', t: 'Your mini-report', d: 'See whether you’re mentioned, recommended and described accurately, and what’s wrong or missing.' },
@@ -77,6 +77,7 @@ const faqs = [
         <ul role="list" class="plat__list">
           {platforms.map((p) => <li class="f-d">{p}</li>)}
         </ul>
+        <p class="plat__note">Findable currently checks ChatGPT, Perplexity and Google AI Overviews.</p>
       </div>
     </div>
   </section>
@@ -236,6 +237,7 @@ const faqs = [
   .plat__in { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; padding-block: 28px; }
   .plat__list { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0; padding: 0; }
   .plat__list li { font-size: 22px; letter-spacing: -0.02em; }
+  .plat__note { flex-basis: 100%; margin: 0; font-size: 15px; }
 
   /* Stakes */
   .stakes { background: var(--f-forest); color: var(--f-paper); }

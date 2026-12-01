@@ -19,9 +19,9 @@ body.findable {
   --f-lime: #d6f36b;
   --f-lime-2: #c8e85a;
   --f-mint: #ddfbb3;
-  --f-cream: #fffff2;
-  --f-paper: #f4f3ec;
-  --f-line: #dcdad0;
+  --f-cream: #ffffff; /* white cards (was cream #fffff2, Dec 2026: matches the app) */
+  --f-paper: #f4f4f8;
+  --f-line: #dcdbe6;
   --f-blue: #2d5bea;
   --f-violet: #7c6cf2;
   --f-violet-ink: #3a3470;

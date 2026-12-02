@@ -116,15 +116,15 @@ export const plans: {
   { id: 'enterprise', name: 'Enterprise', price: 'Custom', per: 'agreed with you', analyses: 'Analyses agreed with you', competitors: 'Competitors agreed with you', blurb: 'For groups, regional tourism organisations and agencies with several businesses.', cta: { href: '/findable/about/#contact', label: 'Talk to us' } },
 ];
 
-/** A cell: true (included), false (not included), or a level shown as text. */
+/** A cell: true (included), false (not included), or short text ("Custom", "Planned"). Plans differ by what the app enforces, not by level labels (D7, 1 Dec 2026). */
 export type Cell = boolean | string;
 
 export const featureRows: { label: string; note?: string; cells: Record<PlanId, Cell>; planned?: boolean }[] = [
-  { label: 'All available AI engines', note: 'Every AI assistant Findable currently checks', cells: { starter: true, growth: true, pro: true, enterprise: true } },
+  { label: 'ChatGPT, Perplexity and Google AI Overviews', note: 'Within what you consent to', cells: { starter: true, growth: true, pro: true, enterprise: true } },
   { label: 'AI visibility overview', cells: { starter: true, growth: true, pro: true, enterprise: true } },
   { label: 'Brand mentions and citations', cells: { starter: true, growth: true, pro: true, enterprise: true } },
-  { label: 'Competitor comparisons', cells: { starter: 'Basic', growth: 'Detailed', pro: 'Advanced', enterprise: 'Custom' } },
-  { label: 'Content gaps and recommendations', cells: { starter: 'Basic', growth: 'Prioritised', pro: 'Strategic', enterprise: 'Custom' } },
+  { label: 'Competitor comparisons', cells: { starter: true, growth: true, pro: true, enterprise: true } },
+  { label: 'Content gaps and recommendations', cells: { starter: true, growth: true, pro: true, enterprise: true } },
   { label: 'Historical comparison', note: 'Results against your baseline', cells: { starter: false, growth: true, pro: true, enterprise: true } },
   { label: 'PDF report downloads', cells: { starter: true, growth: true, pro: true, enterprise: true } },
   { label: 'Website assessment', cells: { starter: false, growth: true, pro: true, enterprise: true } },

@@ -99,7 +99,7 @@ export const pilot = {
  * PLANS. Mirrors the Findable app, where the app enforces them:
  * anigemmill/Tourism-AI-Growth-Platform, src/lib/billing/tiers.ts (prices,
  * analyses, competitor limits, features) and src/lib/billing/feature-matrix.ts
- * (rows and wording). Agreed 2 Nov 2026. Change both repos together.
+ * (rows and wording). Agreed 7 Dec 2026 (first agreed 2 Nov). Change both repos together.
  * NZD per business per month; Findable isn't GST-registered, so no GST is added.
  */
 export type PlanId = 'starter' | 'growth' | 'pro' | 'enterprise';
@@ -111,8 +111,8 @@ export const plans: {
   signIn?: boolean;
 }[] = [
   { id: 'starter', name: 'Starter', price: '$99', per: 'per month', analyses: '1 AI visibility analysis a month', competitors: 'Up to 5 competitors tracked', blurb: 'See how AI assistants describe and recommend your business, and what to fix first.', cta: { href: '/findable/about/#contact', label: 'Start with Starter' }, signIn: true },
-  { id: 'growth', name: 'Growth', price: '$299', per: 'per month', analyses: '4 AI visibility analyses a month', competitors: 'Up to 10 competitors tracked', blurb: 'About one analysis a week, plus your website, Google Analytics and Search Console in one place.', recommended: true, cta: { href: '/findable/about/#contact', label: 'Choose Growth' }, signIn: true },
-  { id: 'pro', name: 'Pro', price: '$599', per: 'per month', analyses: '8 AI visibility analyses a month', competitors: 'Up to 15 competitors tracked', blurb: 'About two analyses a week, the largest competitor set and priority support.', cta: { href: '/findable/about/#contact', label: 'Choose Pro' }, signIn: true },
+  { id: 'growth', name: 'Growth', price: '$249', per: 'per month', analyses: '2 AI visibility analyses a month', competitors: 'Up to 10 competitors tracked', blurb: 'About one analysis a fortnight, plus your website, Google Analytics and Search Console in one place.', recommended: true, cta: { href: '/findable/about/#contact', label: 'Choose Growth' }, signIn: true },
+  { id: 'pro', name: 'Pro', price: '$499', per: 'per month', analyses: '4 AI visibility analyses a month', competitors: 'Up to 15 competitors tracked', blurb: 'About one analysis a week, the largest competitor set and priority support.', cta: { href: '/findable/about/#contact', label: 'Choose Pro' }, signIn: true },
   { id: 'enterprise', name: 'Enterprise', price: 'Custom', per: 'agreed with you', analyses: 'Analyses agreed with you', competitors: 'Competitors agreed with you', blurb: 'For groups, regional tourism organisations and agencies with several businesses.', cta: { href: '/findable/about/#contact', label: 'Talk to us' } },
 ];
 

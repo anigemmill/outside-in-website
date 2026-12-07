@@ -6,7 +6,7 @@ import { site as settings } from '../config/site';
 // root robots.txt, so Reeldeal's rules live here. Keep in step with
 // src/app/robots.ts in anigemmill/reeldeal.
 const REELDEAL_PRIVATE = [
-  '/dashboard', '/library', '/projects', '/brands', '/exports', '/settings', '/studio', '/autopilot',
+  '/dashboard', '/library', '/projects', '/brands', '/templates', '/exports', '/settings', '/studio', '/autopilot',
   '/onboarding', '/sign-in', '/sign-up', '/forgot-password', '/reset-password', '/auth/', '/api/', '/design-system',
 ];
 

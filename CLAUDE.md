@@ -17,7 +17,7 @@ The core idea comes from the name and the logo: see a business from the outside,
 - **Booking:** https://cal.com/ani-gemmill-yg4gmo (all "Book a discovery call" buttons)
 - **Behance:** https://www.behance.net/anigemmill99 (content source for projects only; not linked anywhere on the site, and removed from `site.ts`)
 - **Repo:** https://github.com/anigemmill/outside-in-website (branch `main`, public)
-- **Hosting:** Netlify, connected to the GitHub repo. Not yet connected or live as of 14 Oct 2026.
+- **Hosting:** Netlify (site `outsideinnz`), connected to the GitHub repo: `main` deploys to production and every PR gets a deploy preview. Live at theoutsidein.nz (checked 2 Dec 2026).
 - **Instagram:** https://www.instagram.com/theoutsidein.nz/
 
 ## Stack
@@ -155,13 +155,14 @@ Reeldeal (Outside In's AI video studio) is a separate Next.js app in `anigemmill
 - Netlify deploy previews and branch deploys set `noindex` automatically (via the `CONTEXT` variable); only production is indexed.
 - `netlify.toml` redirects www to the bare domain and sets security headers.
 
+**Done:** the repo is connected in Netlify and theoutsidein.nz serves the production site (checked 2 Dec 2026).
+
 **Still to do (Ani):**
-1. Connect the repo in Netlify.
-2. Add theoutsidein.nz as the primary domain and point DNS to Netlify.
-3. Turn on Forms email notifications to anigemmill@theoutsidein.nz.
-4. Test the form and the Cal.com link live.
-5. Optional: add the LinkedIn link in `site.ts` (Instagram is linked: @theoutsidein.nz) and review the privacy notice.
-6. Supply the case-study gaps listed under Portfolio status.
+1. Turn on Forms email notifications to anigemmill@theoutsidein.nz.
+2. Test the form and the Cal.com link live.
+3. Check that www.theoutsidein.nz redirects to the bare domain.
+4. Optional: add the LinkedIn link in `site.ts` (Instagram is linked: @theoutsidein.nz) and review the privacy notice.
+5. Supply the case-study gaps listed under Portfolio status.
 
 ## Quality bar
 

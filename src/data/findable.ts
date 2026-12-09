@@ -120,7 +120,7 @@ export const plans: {
 export type Cell = boolean | string;
 
 export const featureRows: { label: string; note?: string; cells: Record<PlanId, Cell>; planned?: boolean }[] = [
-  { label: 'ChatGPT, Perplexity and Google AI Overviews', note: 'Within what you consent to', cells: { starter: true, growth: true, pro: true, enterprise: true } },
+  { label: 'ChatGPT, Perplexity, Google AI Overviews, Claude and Gemini', note: 'Within what you consent to', cells: { starter: true, growth: true, pro: true, enterprise: true } },
   { label: 'AI visibility overview', cells: { starter: true, growth: true, pro: true, enterprise: true } },
   { label: 'Brand mentions and citations', cells: { starter: true, growth: true, pro: true, enterprise: true } },
   { label: 'Competitor comparisons', cells: { starter: true, growth: true, pro: true, enterprise: true } },

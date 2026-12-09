@@ -28,7 +28,7 @@ Our [Privacy Policy](03-privacy-policy.md) explains how we handle personal infor
 
 Findable is a tourism intelligence service. Depending on your plan it provides AI visibility analysis, competitor insights, website assessments, recommendations and reports, and it can connect to data sources such as Google Analytics and Google Search Console.
 
-To measure AI visibility we send questions to third-party AI and search providers and record what comes back. Those providers are outside our control. Findable isn't affiliated with or endorsed by OpenAI, Perplexity, Google or any other provider, and their names are used only to describe what is measured.
+To measure AI visibility we send questions to third-party AI and search providers and record what comes back. Those providers are outside our control. Findable isn't affiliated with or endorsed by OpenAI, Perplexity, Anthropic, Google or any other provider, and their names are used only to describe what is measured.
 
 Your plan sets your analysis allowance, competitor limit and features, as shown at [theoutsidein.nz/findable/pricing/](https://theoutsidein.nz/findable/pricing/) when you buy or change your plan.
 

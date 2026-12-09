@@ -17,7 +17,7 @@ Our [Privacy Policy](03-privacy-policy.md) explains how we handle your personal 
 
 ## 3. The service
 
-Findable checks how AI assistants and search engines describe a business, and gives you reports and recommendations. To do that we send questions to AI and search providers, such as OpenAI, Perplexity and Google (through SerpApi), and record what comes back. Those providers are outside our control, and Findable isn't affiliated with or endorsed by any of them.
+Findable checks how AI assistants and search engines describe a business, and gives you reports and recommendations. To do that we send questions to AI and search providers, such as OpenAI, Perplexity, Anthropic, Google (Gemini, and Google search through SerpApi), and record what comes back. Those providers are outside our control, and Findable isn't affiliated with or endorsed by any of them.
 
 What your plan includes, and its price, is shown at [theoutsidein.nz/findable/pricing/](https://theoutsidein.nz/findable/pricing/) when you buy it. [[REQ-14]]
 
